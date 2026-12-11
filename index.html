@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Gamepad Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div>
+        <p class="eyebrow">CONTROLLER DIAGNOSTICS</p>
+        <h1>Know your controller<span class="accent">.</span></h1>
+        <p class="subtitle">See what your gamepad is sending. Check for stick drift.</p>
+      </div>
+      <div class="privacy"><span class="dot"></span> Runs locally</div>
+    </header>
+
+    <section class="connection panel" aria-labelledby="connection-title">
+      <div>
+        <p class="eyebrow">01 / CONNECTION</p>
+        <h2 id="connection-title">Your controller</h2>
+        <p id="connection-status" class="muted" role="status">Connect a controller, focus this page, and press a button.</p>
+      </div>
+      <label id="controller-label" class="select-label" hidden>Active controller
+        <select id="controller-select"></select>
+      </label>
+    </section>
+
+    <div class="dashboard">
+      <section class="panel test-panel" aria-labelledby="test-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / GUIDED CHECK</p><h2 id="test-title">Stick drift test</h2></div>
+          <span id="test-badge" class="badge">READY</span>
+        </div>
+        <p class="muted">Check whether each stick returns to center after you move it.</p>
+        <div class="threshold-row">
+          <label for="threshold">Drift threshold <span class="hint">(normalized distance)</span></label>
+          <input id="threshold" type="number" min="0.02" max="0.50" step="0.01" value="0.10">
+        </div>
+        <p class="caption">Suggested: 0.10. Lower values are more sensitive to small offsets.</p>
+        <div class="test-instructions" aria-live="polite">
+          <p id="test-progress" class="eyebrow">BEFORE YOU START</p>
+          <h3 id="test-prompt">Let go of both sticks</h3>
+          <p id="test-detail">Place your controller on a stable surface. We will guide you through each direction.</p>
+        </div>
+        <div class="actions">
+          <button id="test-action" type="button" disabled>Start drift test</button>
+          <button id="cancel-test" class="secondary" type="button" hidden>End test</button>
+        </div>
+        <div id="test-results" class="results" aria-live="polite"></div>
+        <p class="caption disclaimer">A pass only covers the movements tested. Results are indications, not a hardware diagnosis.</p>
+      </section>
+
+      <section class="panel sticks-panel" aria-labelledby="sticks-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">03 / LIVE INPUT</p><h2 id="sticks-title">Analog sticks</h2></div>
+          <span class="live-label"><span class="dot"></span> LIVE</span>
+        </div>
+        <p class="muted">Centered sticks should rest close to 0.00 on both axes.</p>
+        <div class="sticks">
+          <div class="stick">
+            <div class="stick-title">LEFT STICK</div>
+            <div class="stick-plot" aria-hidden="true"><div id="left-dot" class="stick-dot"></div></div>
+            <p id="left-values" class="axis-values">X -- &nbsp; Y --</p>
+          </div>
+          <div class="stick">
+            <div class="stick-title">RIGHT STICK</div>
+            <div class="stick-plot" aria-hidden="true"><div id="right-dot" class="stick-dot"></div></div>
+            <p id="right-values" class="axis-values">X -- &nbsp; Y --</p>
+          </div>
+        </div>
+        <p id="mapping-note" class="caption">Stick visualizations require a standard-mapped controller.</p>
+      </section>
+    </div>
+
+    <section class="panel inputs-panel" aria-labelledby="inputs-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">04 / INPUT MONITOR</p><h2 id="inputs-title">Buttons &amp; triggers</h2></div>
+        <span class="hint">Press a control to test it</span>
+      </div>
+      <p class="muted">Values update live. Triggers may appear as analog buttons.</p>
+      <div id="buttons" class="button-grid"><p class="caption">Waiting for controller input.</p></div>
+      <details>
+        <summary>Raw axis values</summary>
+        <div id="axes" class="raw-grid"><p class="caption">Waiting for controller input.</p></div>
+      </details>
+    </section>
+    <footer>GAMEPAD TOOL <span> / </span> Input is processed in your browser.</footer>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
